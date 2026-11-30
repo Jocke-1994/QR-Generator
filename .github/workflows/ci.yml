@@ -1,0 +1,46 @@
+name: CI
+
+# Körs på varje PR mot main och efter varje merge. Inget paths-filter,
+# så checken "CI klar" rapporterar alltid och ingen PR fastnar.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Lint & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # Samma som lokalt (npm 11). npm 10 läser valfria beroenden i lås-filen annorlunda.
+          cache: npm
+      # npm install i stället för npm ci. Lås-filen genereras på Windows, och npm
+      # utelämnar då @emnapi/core och @emnapi/runtime (valfria beroenden till
+      # wasm-bindningen), så npm ci på Linux säger att filen inte matchar.
+      # Byt till npm ci när lås-filen genereras på Linux. deploy.yml gör samma sak.
+      - run: npm install
+      - run: npm run lint
+      - run: npm run build
+
+  # Grinden. Det är den här checken rulesetet "Skydda main" kräver.
+  # if: always() = kör alltid, även om ett jobb ovan failade. Annars skulle
+  # grinden hoppas över och en överhoppad check släppa igenom trasig kod.
+  klar:
+    name: CI klar
+    needs: [build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kolla att inget jobb failade
+        env:
+          RESULTAT: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Resultat: $RESULTAT"
+          if [[ "$RESULTAT" == *failure* || "$RESULTAT" == *cancelled* ]]; then
+            echo "Något jobb failade, PR:en får inte mergas."
+            exit 1
+          fi
