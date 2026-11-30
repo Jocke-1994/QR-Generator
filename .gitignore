@@ -24,3 +24,14 @@ DEVELOPMENT.md
 *.njsproj
 *.sln
 *.sw?
+
+# Standard nivå 1 (G2): hemligheter, byggfiler och databaser
+.env
+.env.*
+!.env.example
+!.env.local.example
+bin/
+obj/
+*.db
+*.sqlite
+*.sqlite3
