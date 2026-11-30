@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24 # Samma som lokalt (npm 11). npm 10 läser valfria beroenden i lås-filen annorlunda.
           cache: npm
       - run: npm ci # Installerar exakt det som står i package-lock.json.
       - run: npm run lint
