@@ -18,7 +18,11 @@ jobs:
         with:
           node-version: 24 # Samma som lokalt (npm 11). npm 10 läser valfria beroenden i lås-filen annorlunda.
           cache: npm
-      - run: npm ci # Installerar exakt det som står i package-lock.json.
+      # npm install i stället för npm ci. Lås-filen genereras på Windows, och npm
+      # utelämnar då @emnapi/core och @emnapi/runtime (valfria beroenden till
+      # wasm-bindningen), så npm ci på Linux säger att filen inte matchar.
+      # Byt till npm ci när lås-filen genereras på Linux. deploy.yml gör samma sak.
+      - run: npm install
       - run: npm run lint
       - run: npm run build
 
