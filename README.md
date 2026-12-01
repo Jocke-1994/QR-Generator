@@ -1,26 +1,45 @@
-# qr-gen
+# QR-Generator
 
-En snabb och minimalistisk QR-kodsgenerator med terminal-inspirerad estetik. Byggd med React + Vite.
+**A fast, minimal QR code generator with a terminal-inspired look. Built with React and Vite.**
 
-## Live
+**Live:** [jocke-1994.github.io/QR-Generator](https://jocke-1994.github.io/QR-Generator)
 
-**[jocke-1994.github.io/QR-Generator](https://jocke-1994.github.io/QR-Generator)**
+## Features
 
----
+- **QR codes from any URL or text**, generated as you type.
+- **Optional label** shown above or below the code.
+- **PNG download**, with the label baked into the image.
+- **Terminal-style log** with details about the last generated code.
+- **Feedback form** inside the app.
+- **Usage events** sent to my own analytics dashboard, so I can see how the tool is used. Nothing is sent unless the tracker is configured.
+- **Dark theme** with a green accent and the JetBrains Mono typeface.
 
-## Funktioner
+## Tech stack
 
-- Generera QR-koder från valfri URL eller text
-- Lägg till ett valfritt namn/etikett som visas ovanför eller under QR-koden
-- Ladda ner QR-koden som PNG (med etikett inbakad om sådan finns)
-- Terminalliknande logg som visar info om senast genererad kod
-- Mörkt tema med grön accent och JetBrains Mono-typsnitt
+| Part | Technology |
+|:---|:---|
+| **UI** | React 19 |
+| **Build** | Vite 8 |
+| **QR codes** | qrcode.react |
+| **Font** | @fontsource/jetbrains-mono |
+| **Quality** | ESLint, GitHub Actions CI |
+| **Hosting** | GitHub Pages |
 
-## Tekniker
+## Run locally
 
-| Teknik | Syfte |
-|---|---|
-| React 19 | UI-ramverk |
-| Vite 8 | Byggverktyg och dev-server |
-| qrcode.react | QR-kodsgenerering |
-| @fontsource/jetbrains-mono | Monospace-typsnitt |
+```bash
+npm install
+npm run dev
+```
+
+To send usage events, set `VITE_TRACKER_URL` and `VITE_TRACKER_API_KEY` in `.env.local`. Without them the app works the same and sends nothing.
+
+## Structure
+
+```
+src/
+├── components/   form, preview, download button, log and feedback modal
+├── hooks/        useQrGenerator: state and generation logic
+├── utils/        tracker for usage events
+└── App.jsx
+```
